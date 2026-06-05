@@ -156,15 +156,15 @@ async function loadRepoConfig(repoRoot: string): Promise<RawConfig> {
 
 /**
  * Load the personal/global config, checked (first found wins) at
- * `$XDG_CONFIG_HOME/repo-run/config.mjs`, `~/.config/repo-run/config.mjs`, then
- * `~/.repo-run.config.mjs` (with `.js` fallbacks). Applies to every repo.
+ * `$XDG_CONFIG_HOME/repo-runner/config.mjs`, `~/.config/repo-runner/config.mjs`, then
+ * `~/.repo-runner.config.mjs` (with `.js` fallbacks). Applies to every repo.
  */
 async function loadGlobalConfig(): Promise<RawConfig> {
   const home = homedir();
   const xdg = process.env.XDG_CONFIG_HOME || join(home, ".config");
   const candidates: [string, string[]][] = [
-    [join(xdg, "repo-run"), ["config.mjs", "config.js"]],
-    [home, [".repo-run.config.mjs", ".repo-run.config.js"]],
+    [join(xdg, "repo-runner"), ["config.mjs", "config.js"]],
+    [home, [".repo-runner.config.mjs", ".repo-runner.config.js"]],
   ];
   for (const [dir, basenames] of candidates) {
     const config = await importConfigModule(dir, basenames);

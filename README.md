@@ -25,17 +25,17 @@ modern Node's type stripping and by Bun. Any package manager can install it glob
 and put `rpr` on your `PATH`:
 
 ```sh
-pnpm add -g repo-run
+pnpm add -g repo-runner
 # or
-npm i -g repo-run
+npm i -g repo-runner
 # or
-bun add -g repo-run
+bun add -g repo-runner
 ```
 
 For local development of `rpr` itself, link it from a clone:
 
 ```sh
-cd repo-run
+cd repo-runner
 pnpm link --global        # or: ln -s "$PWD/rpr.ts" ~/bin/rpr  (with ~/bin on PATH)
 ```
 
@@ -43,7 +43,7 @@ Requires **Node 22.18+ (23+ recommended)**, where TypeScript type stripping runs
 without a flag, or **Bun**. There's no build step and no `--experimental-strip-types`:
 the published `rpr.ts` is executed directly.
 
-Bun users: `bun add -g repo-run` symlinks `rpr` straight to `rpr.ts`, so invoking `rpr`
+Bun users: `bun add -g repo-runner` symlinks `rpr` straight to `rpr.ts`, so invoking `rpr`
 follows its `#!/usr/bin/env node` shebang and runs via whatever `node` is on your
 `PATH`. If you run Bun with no Node installed, that shebang fails; run it through Bun
 explicitly instead — `bun ~/.bun/bin/rpr` (or alias `rpr` to that). A machine running a
@@ -113,9 +113,9 @@ package.json key.)
 For settings you want in **every** repo, add a global config (same field shape),
 checked in this order (first found wins):
 
-1. `$XDG_CONFIG_HOME/repo-run/config.mjs`
-2. `~/.config/repo-run/config.mjs`
-3. `~/.repo-run.config.mjs`
+1. `$XDG_CONFIG_HOME/repo-runner/config.mjs`
+2. `~/.config/repo-runner/config.mjs`
+3. `~/.repo-runner.config.mjs`
 
 (`.js` fallbacks are also accepted at each location.) The global config's `scriptDirs`
 are **concatenated** with the repo's: your global dirs (resolved relative to your home
@@ -123,7 +123,7 @@ directory) come first, then the repo's dirs (relative to the repo root). So pers
 tools show up in every repo, and a repo can still add its own. If a repo script and a
 personal script share a name, the repo one wins.
 
-Example `~/.config/repo-run/config.mjs`:
+Example `~/.config/repo-runner/config.mjs`:
 
 ```js
 export default {

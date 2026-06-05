@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mighdoll/repo-run.git"
+    "url": "git+https://github.com/mighdoll/repo-runner.git"
   },
-  "homepage": "https://github.com/mighdoll/repo-run#readme",
+  "homepage": "https://github.com/mighdoll/repo-runner#readme",
   "bugs": {
-    "url": "https://github.com/mighdoll/repo-run/issues"
+    "url": "https://github.com/mighdoll/repo-runner/issues"
   },
   "keywords": [
     "cli",
