@@ -1,6 +1,6 @@
 {
   "name": "repo-runner",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Run package.json scripts from any directory in a git repo, with package-manager autodetection.",
   "type": "module",
   "bin": {
