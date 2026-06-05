@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// bb - run package.json scripts from any directory in a git repo.
+// rpr - run package.json scripts from any directory in a git repo.
 //
 // Discovers scripts from the repo root package.json ("tools"), the current
 // directory's package.json ("local", overrides tools), and any configured
@@ -36,7 +36,7 @@ interface ScriptInfo {
   path?: string;
 }
 
-/** Raw config as authored in bb.config.mjs or the package.json "bb" key. */
+/** Raw config as authored in rpr.config.mjs or the package.json "rpr" key. */
 interface RawConfig {
   scriptDirs?: string[];
   root?: string;
@@ -61,7 +61,7 @@ async function main(): Promise<void> {
 
   if (!repoRoot) {
     console.error("Error: Could not find a git repository (.git) above the current directory.");
-    console.error("bb must be run inside a git repo (or worktree).");
+    console.error("rpr must be run inside a git repo (or worktree).");
     process.exit(1);
   }
 
@@ -131,13 +131,13 @@ async function importConfigModule(
 }
 
 /**
- * Load the per-repo config: `bb.config.mjs`/`bb.config.js` at the repo root,
- * else a "bb" key in the root package.json, else {}.
+ * Load the per-repo config: `rpr.config.mjs`/`rpr.config.js` at the repo root,
+ * else an "rpr" key in the root package.json, else {}.
  */
 async function loadRepoConfig(repoRoot: string): Promise<RawConfig> {
   const fromFile = await importConfigModule(repoRoot, [
-    "bb.config.mjs",
-    "bb.config.js",
+    "rpr.config.mjs",
+    "rpr.config.js",
   ]);
   if (fromFile) return fromFile;
 
@@ -145,7 +145,7 @@ async function loadRepoConfig(repoRoot: string): Promise<RawConfig> {
     const pkgPath = join(repoRoot, "package.json");
     if (existsSync(pkgPath)) {
       const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
-      if (pkg.bb && typeof pkg.bb === "object") return pkg.bb;
+      if (pkg.rpr && typeof pkg.rpr === "object") return pkg.rpr;
     }
   } catch {
     // ignore
@@ -156,15 +156,15 @@ async function loadRepoConfig(repoRoot: string): Promise<RawConfig> {
 
 /**
  * Load the personal/global config, checked (first found wins) at
- * `$XDG_CONFIG_HOME/bb-cli/config.mjs`, `~/.config/bb-cli/config.mjs`, then
- * `~/.bb-cli.config.mjs` (with `.js` fallbacks). Applies to every repo.
+ * `$XDG_CONFIG_HOME/repo-run/config.mjs`, `~/.config/repo-run/config.mjs`, then
+ * `~/.repo-run.config.mjs` (with `.js` fallbacks). Applies to every repo.
  */
 async function loadGlobalConfig(): Promise<RawConfig> {
   const home = homedir();
   const xdg = process.env.XDG_CONFIG_HOME || join(home, ".config");
   const candidates: [string, string[]][] = [
-    [join(xdg, "bb-cli"), ["config.mjs", "config.js"]],
-    [home, [".bb-cli.config.mjs", ".bb-cli.config.js"]],
+    [join(xdg, "repo-run"), ["config.mjs", "config.js"]],
+    [home, [".repo-run.config.mjs", ".repo-run.config.js"]],
   ];
   for (const [dir, basenames] of candidates) {
     const config = await importConfigModule(dir, basenames);
@@ -388,7 +388,7 @@ function quoteArgs(args: string[]): string {
 
 /** Print usage and the available scripts grouped by source. */
 function showHelp(scripts: Map<string, ScriptInfo>, pm: PackageManager): void {
-  console.log("Usage: bb <script> [args...]");
+  console.log("Usage: rpr <script> [args...]");
   console.log("\nAvailable scripts:");
 
   printGroup(filterBySource(scripts, "local"), "Local (current directory)");

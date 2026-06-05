@@ -1,13 +1,13 @@
 {
-  "name": "bb-cli",
+  "name": "repo-run",
   "version": "0.2.0",
   "description": "Run package.json scripts from any directory in a git repo, with package-manager autodetection.",
   "type": "module",
   "bin": {
-    "bb": "./bb.ts"
+    "rpr": "./rpr.ts"
   },
   "files": [
-    "bb.ts",
+    "rpr.ts",
     "README.md"
   ],
   "engines": {
@@ -15,11 +15,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mighdoll/bb-cli.git"
+    "url": "git+https://github.com/mighdoll/repo-run.git"
   },
-  "homepage": "https://github.com/mighdoll/bb-cli#readme",
+  "homepage": "https://github.com/mighdoll/repo-run#readme",
   "bugs": {
-    "url": "https://github.com/mighdoll/bb-cli/issues"
+    "url": "https://github.com/mighdoll/repo-run/issues"
   },
   "keywords": [
     "cli",
@@ -30,7 +30,8 @@
     "npm",
     "yarn",
     "bun",
-    "task-runner"
+    "task-runner",
+    "rpr"
   ],
   "license": "MIT"
 }
